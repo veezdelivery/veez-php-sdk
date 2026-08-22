@@ -1,67 +1,97 @@
-# VeezDelivery PHP SDK 🐘
+<p align="center">
+  <a href="https://veez.cl">
+    <img src="https://firebasestorage.googleapis.com/v0/b/veezdelivery.firebasestorage.app/o/veez-icon-for-light-background-client.png?alt=media&token=bc6717fc-122c-49f0-a4b4-bbf17d99ced3" alt="VeezDelivery Logo" width="180" />
+  </a>
+</p>
 
-> SDK Oficial en PHP para la API REST de VeezDelivery.
+<h1 align="center">VeezDelivery PHP SDK 🐘</h1>
 
-El SDK en PHP de **VeezDelivery** permite integrar fácilmente cotizaciones de envíos, creación de pedidos de despacho express y seguimiento en tiempo real en proyectos PHP, Laravel, WordPress y WooCommerce.
+<p align="center">
+  <b>SDK oficial en PHP (7.4 / 8.x) para la API REST de VeezDelivery</b><br>
+  <i>La plataforma de logística express, entregas en el mismo día y última milla en Chile 🇨🇱</i>
+</p>
 
-## 📦 Instalación
+<p align="center">
+  <a href="https://veez.cl">🌐 Sitio Web Oficial (veez.cl)</a> •
+  <a href="https://docs.veez.cl">📚 Documentación de API (docs.veez.cl)</a>
+</p>
 
-Vía Composer:
+---
+
+## 🏢 Sobre VeezDelivery
+
+**[VeezDelivery](https://veez.cl)** es la plataforma tecnológica de logística de última milla e intradiaria en Chile. Conecta e-commerce, comercios, pymes y restaurantes con nuestra flota de repartidores para realizar entregas ultra-rápidas con seguimiento GPS en vivo, confirmación de entrega (POD) y algoritmos inteligentes de cotización.
+
+---
+
+## ✨ Características Destacadas
+
+- ⚡ **Cotización de Tarifas Instantánea**: Calcula precios exactos y tiempos estimados de llegada usando geocoordenadas (Latitud/Longitud).
+- 📦 **Gestión de Pedidos Express**: Creación, consulta y cancelación de solicitudes de reparto.
+- 📍 **Seguimiento GPS en Tiempo Real**: Rastreo en directo de la posición del repartidor y estado del paquete.
+- 🔒 **Soporte de Idempotencia**: Previene la duplicación accidental de pedidos con `idempotency_key`.
+- 🐘 **Zero Dependencies**: Implementación ligera basada en cURL de PHP nativo (compatible con PHP 7.4, 8.0, 8.1, 8.2 y 8.3).
+
+---
+
+## 📦 Instalación vía Composer
 
 ```bash
 composer require veezdelivery/veez-sdk
 ```
 
-## 🚀 Uso Rápido
+---
+
+## 🚀 Uso Rápido en PHP
 
 ```php
 <?php
 
-require 'vendor/autoload.php';
+require_once __DIR__ . '/vendor/autoload.php';
 
 use VeezDelivery\VeezClient;
 
-// Instanciar cliente con tu API Key
-$veez = new VeezClient('TU_API_KEY_AQUI');
+// Inicializar el cliente con tu API Key de Veez
+$veez = new VeezClient("TU_API_KEY_AQUI");
 
-// 1. Cotizar envío express
+// 1. Cotizar un envío express
 $quote = $veez->getShippingQuote([
     'origin' => [
-        'address' => 'Av. Providencia 1234, Santiago, Chile'
+        'address' => 'Av. Providencia 1234, Santiago, Chile',
+        'coords' => ['lat' => -33.4262, 'lng' => -70.6121]
     ],
     'destination' => [
-        'address' => 'Av. Apoquindo 4500, Las Condes, Chile'
+        'address' => 'Av. Apoquindo 4500, Las Condes, Chile',
+        'coords' => ['lat' => -33.4115, 'lng' => -70.5781]
     ],
     'total_weight_kg' => 2.5
 ]);
 
-echo "Precio Estimado: " . $quote['price'] . " " . $quote['currency'] . "\n";
+echo "Precio: " . $quote['price'] . " " . $quote['currency'] . "\n";
 
-// 2. Crear pedido de delivery
+// 2. Crear un pedido de delivery
 $order = $veez->createOrder([
     'pickup' => ['address' => 'Av. Providencia 1234, Santiago'],
     'dropoff' => ['address' => 'Av. Apoquindo 4500, Las Condes'],
     'customer_name' => 'Juan Pérez',
     'customer_phone' => '+56912345678',
-    'reference_id' => 'ORD-1092'
+    'idempotency_key' => 'idemp_php_9921'
 ]);
 
 echo "Booking ID: " . $order['booking_id'] . "\n";
-echo "URL Seguimiento: " . $order['tracking_url'] . "\n";
-
-// 3. Consultar estado en tiempo real
-$tracking = $veez->getTrackingDetails($order['booking_id']);
-echo "Estado actual: " . $tracking['status'] . "\n";
 ```
 
-## ⚙️ Métodos Disponibles
+---
 
-- `getShippingQuote(array $params)`: Cotización de envíos y tarifas.
-- `createOrder(array $params)`: Creación e ingreso de órdenes.
-- `getOrder(string $id)`: Detalle e historial de pedido.
-- `cancelOrder(string $id, ?string $reason = null)`: Cancelación de pedido.
-- `getTrackingDetails(string $reference)`: Posición y datos del repartidor en vivo.
+## 🔗 Recursos & Enlaces Útiles
+
+- 🌐 **Sitio Web Oficial**: [https://veez.cl](https://veez.cl)
+- 📚 **Portal de Documentación**: [https://docs.veez.cl](https://docs.veez.cl)
+- 🖥️ **Repositorio en GitHub**: [https://github.com/veezdelivery/veez-php-sdk](https://github.com/veezdelivery/veez-php-sdk)
+- ✉️ **Soporte & Consultas**: [soporte@veez.cl](mailto:soporte@veez.cl)
+
+---
 
 ## 📄 Licencia
 
-Privado & Propietario. Todos los derechos reservados por **VeezDelivery**.
+Propiedad exclusiva de **VeezDelivery**. Todos los derechos reservados.
