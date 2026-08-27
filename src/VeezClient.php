@@ -73,6 +73,16 @@ class VeezClient {
 
     /**
      * Crea e ingresa una nueva orden de despacho.
+     *
+     * Parámetros soportados en $params:
+     * - array  $pickup          Dirección de retiro
+     * - array  $dropoff         Dirección de entrega
+     * - string $customer_name   Nombre del cliente/destinatario
+     * - string $customer_phone  Teléfono del cliente/destinatario
+     * - string $customer_rut    RUT del cliente/destinatario (para match y alertas push)
+     * - string $reference_id    Referencia externa de la orden (opcional)
+     * - array  $items           Artículos/Líneas del pedido (opcional)
+     * - string $idempotency_key Clave de idempotencia única (opcional)
      */
     public function createOrder(array $params): array {
         return $this->request('/orders', 'POST', $params);
