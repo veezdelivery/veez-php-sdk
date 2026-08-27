@@ -75,6 +75,7 @@ $order = $veez->createOrder([
     'dropoff' => ['address' => 'Av. Apoquindo 4500, Las Condes'],
     'customer_name' => 'Juan Pérez',
     'customer_phone' => '+56912345678',
+    'customer_rut' => '12345678-9',
     'idempotency_key' => 'idemp_php_9921'
 ]);
 
