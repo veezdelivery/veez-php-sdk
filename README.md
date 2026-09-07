@@ -1,3 +1,11 @@
+
+> [!CAUTION]
+> ## REGLA CRÍTICA OBLIGATORIA: NO FALLBACK, NO HARDCODED DYNAMIC DATA, MEJOR TIRAR ERROR
+> 1. **CERO FALLBACKS SILENCIOSOS**: Queda terminantemente prohibido utilizar valores por defecto hardcodeados, asignaciones aproximadas por nombre o fallbacks silenciosos cuando se procesan entidades o datos dinámicos (vehículos, tarifas, tramos de peso, reglas de despacho, capacidades máximas, configuraciones de comercio, distancias o bypass de pagos).
+> 2. **NO HARDCODED DYNAMIC DATA**: Todo dato dinámico (tipos de vehículos, tarifas, pesos, dimensiones, horarios, datos de comercio) DEBE provenir 100% de la base de datos (Firestore/RTDB). Queda prohibido mantener seeds estáticos obsoletos o constantes de sustitución en código.
+> 3. **MEJOR TIRAR ERROR EXPLÍCITO**: Si los datos requeridos no existen en la base de datos o si una entidad/solicitud no califica dentro de las reglas dinámicas configuradas, **DEBE GENERARSE UN ERROR EXPLÍCITO INMEDIATO** (ej. HTTP 400/422 con mensaje descriptivo, excepciones claras o alertas visibles en UI) en lugar de asumir un valor por defecto o continuar con datos ficticios.
+
+
 <p align="center">
   <a href="https://veez.cl">
     <img src="https://firebasestorage.googleapis.com/v0/b/veezdelivery.firebasestorage.app/o/veez-icon-for-light-background-client.png?alt=media&token=bc6717fc-122c-49f0-a4b4-bbf17d99ced3" alt="VeezDelivery Logo" width="180" />
