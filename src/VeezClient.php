@@ -129,7 +129,8 @@ class VeezClient {
      * - array  $dropoff         Dirección de entrega
      * - string $customer_name   Nombre del cliente/destinatario
      * - string $customer_phone  Teléfono del cliente/destinatario
-     * - string $customer_rut    RUT del cliente/destinatario (para match y alertas push)
+     * - string $customer_tax_id Identificación fiscal multi-país del destinatario (RUT/DNI/RUC/CUIT/RFC/CPF/NIT)
+     * - string $customer_rut    Alias retrocompatible de customer_tax_id
      * - string $reference_id    Referencia externa de la orden (opcional)
      * - array  $items           Artículos/Líneas del pedido (opcional)
      * - string $idempotency_key Clave de idempotencia única (opcional)

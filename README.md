@@ -54,7 +54,7 @@
 
 <p align="center">
   <b>SDK oficial en PHP (7.4 / 8.x) para la API REST de VeezDelivery</b><br>
-  <i>La plataforma de logística express, entregas en el mismo día y última milla en Chile 🇨🇱</i>
+  <i>La plataforma multi-país de logística express, entregas en el mismo día y última milla</i>
 </p>
 
 <p align="center">
@@ -66,7 +66,7 @@
 
 ## 🏢 Sobre VeezDelivery
 
-**[VeezDelivery](https://veez.cl)** es la plataforma tecnológica de logística de última milla e intradiaria en Chile. Conecta e-commerce, comercios, pymes y restaurantes con nuestra flota de repartidores para realizar entregas ultra-rápidas con seguimiento GPS en vivo, confirmación de entrega (POD) y algoritmos inteligentes de cotización.
+**[VeezDelivery](https://veez.cl)** es la plataforma tecnológica multi-país de logística de última milla e intradiaria. Conecta e-commerce, comercios, pymes y restaurantes con nuestra flota de repartidores para realizar entregas ultra-rápidas con seguimiento GPS en vivo, confirmación de entrega (POD) y algoritmos inteligentes de cotización adaptados a la moneda y reglas de cada país.
 
 ---
 
