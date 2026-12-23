@@ -1,6 +1,7 @@
 {
   "name": "veezdelivery/veez-sdk",
-  "description": "SDK oficial en PHP para la API REST de VeezDelivery (Cotización, pedidos y tracking)",
+  "version": "1.1.0",
+  "description": "SDK oficial en PHP para la API REST v1.4 de VeezDelivery (multi-país, organizaciones, Mis destinatarios, cotización, envíos y rastreo)",
   "type": "library",
   "homepage": "https://docs.veez.cl",
   "license": "proprietary",
@@ -24,5 +25,8 @@
     "psr-4": {
       "VeezDelivery\\": "src/"
     }
+  },
+  "scripts": {
+    "test": "php tests/sdk_test.php"
   }
 }
