@@ -28,7 +28,7 @@ class SentryReporter {
         bool $enabled = false,
         ?string $dsn = null,
         string $environment = 'production',
-        string $release = 'veezdelivery-sdk-php@1.1.0'
+        string $release = 'veezdelivery-sdk-php@1.1.1'
     ) {
         $this->enabled = $enabled;
         $this->dsn = $dsn ?: self::DEFAULT_DSN;
@@ -63,7 +63,7 @@ class SentryReporter {
         $envHeader = [
             'dsn' => $this->dsn,
             'sent_at' => gmdate('Y-m-d\TH:i:s\Z'),
-            'sdk' => ['name' => 'veezdelivery.sdk.php', 'version' => '1.1.0'],
+            'sdk' => ['name' => 'veezdelivery.sdk.php', 'version' => '1.1.1'],
         ];
         if ($eventId) $envHeader['event_id'] = $eventId;
         if ($traceId) {
@@ -90,7 +90,7 @@ class SentryReporter {
             curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 1);
             curl_setopt($ch, CURLOPT_HTTPHEADER, [
                 'Content-Type: application/x-sentry-envelope',
-                "X-Sentry-Auth: Sentry sentry_version=7, sentry_key={$parsed['user']}, sentry_client=veezdelivery-sdk-php/1.1.0",
+                "X-Sentry-Auth: Sentry sentry_version=7, sentry_key={$parsed['user']}, sentry_client=veezdelivery-sdk-php/1.1.1",
             ]);
             curl_exec($ch);
             curl_close($ch);
@@ -142,7 +142,7 @@ class SentryReporter {
             'platform' => 'php',
             'environment' => $this->environment,
             'release' => $this->release,
-            'sdk' => ['name' => 'veezdelivery.sdk.php', 'version' => '1.1.0'],
+            'sdk' => ['name' => 'veezdelivery.sdk.php', 'version' => '1.1.1'],
             'contexts' => [
                 'trace' => [
                     'trace_id' => $tx['trace_id'],
@@ -241,7 +241,7 @@ class SentryReporter {
             'level' => 'error',
             'environment' => $this->environment,
             'release' => $this->release,
-            'sdk' => ['name' => 'veezdelivery.sdk.php', 'version' => '1.1.0'],
+            'sdk' => ['name' => 'veezdelivery.sdk.php', 'version' => '1.1.1'],
             'exception' => [
                 'values' => [[
                     'type' => get_class($exception),

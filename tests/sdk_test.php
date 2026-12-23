@@ -60,7 +60,7 @@ try {
 }
 assertTrue($threw, 'empty apiKey throws InvalidArgumentException');
 
-$client = new VeezClient('vz_test_123', 'https://api.veez.cl/api/v1', false, null, 'https://shop.example.com', 'api', 'vz_sec_123', true, '1.1.0');
+$client = new VeezClient('vz_test_123', 'https://api.veez.cl/api/v1', false, null, 'https://shop.example.com', 'api', 'vz_sec_123', true, '1.1.1');
 $expectedMethods = [
     'getShippingQuote', 'createOrder', 'getOrder', 'cancelOrder', 'deliverOrder', 'consolidateBatches',
     'getTrackingDetails', 'getMerchantProfile', 'listOrganizations', 'listWarehouses', 'listCarTypes',
@@ -73,5 +73,10 @@ $expectedMethods = [
 foreach ($expectedMethods as $method) {
     assertTrue(method_exists($client, $method), "VeezClient::{$method} exists");
 }
+
+// 5. Country-agnostic mathematical checksumAlgorithm validation
+assertSame(11, count(VeezStatus::CHECKSUM_ALGORITHMS), '11 checksum algorithms');
+assertTrue(VeezStatus::validateDeclarativeTaxId('11.111.111-1', ['checksumAlgorithm' => 'mod11_dv_k', 'formatType' => 'alphanumeric_hyphen', 'minLength' => 8, 'maxLength' => 9]), 'mod11_dv_k valid');
+assertTrue(!VeezStatus::validateDeclarativeTaxId('11.111.111-2', ['checksumAlgorithm' => 'mod11_dv_k', 'formatType' => 'alphanumeric_hyphen', 'minLength' => 8, 'maxLength' => 9]), 'mod11_dv_k invalid');
 
 echo "OK: VeezDelivery PHP SDK tests passed (" . count($expectedMethods) . " methods verified).\n";
