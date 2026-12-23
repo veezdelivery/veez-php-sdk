@@ -1,6 +1,6 @@
-# VeezDelivery PHP SDK (`veezdelivery/veez-sdk` v1.1.0)
+# VeezDelivery PHP SDK (`veezdelivery/veez-sdk` v1.1.1)
 
-SDK oficial en PHP para integrar **VeezDelivery API REST v1.4** en aplicaciones Laravel, Symfony, WordPress y PHP nativo, con soporte completo para **multi-país / multi-región**, **Organizaciones**, **Mis destinatarios** y **webhooks**.
+SDK oficial en PHP para integrar **VeezDelivery API REST v1.4** en aplicaciones Laravel, Symfony, WordPress y PHP nativo, con soporte completo para **multi-país dinámico (`country_rules` + `checksumAlgorithm`)**, **Organizaciones**, **clases de envío (`shipping_classes` / `vehicle_rules`)**, **preferencia de pago (`payment_preference`: `wallet` por defecto)**, **Mis destinatarios** y **webhooks firmados (`X-Veez-Signature`)**.
 
 ## Requisitos
 
@@ -39,21 +39,23 @@ $organizations = $veez->listOrganizations();
 $warehouses = $veez->listWarehouses();
 $cartypes = $veez->listCarTypes();
 
-// 2. Cotizar envío
+// 2. Cotizar envío (con soporte de clases de envío por producto)
 $quote = $veez->getShippingQuote([
-    'warehouse_id'    => $warehouses['warehouses'][0]['id'] ?? null,
-    'destination'     => 'Av. Providencia 1234, Providencia',
-    'total_weight_kg' => 1.5,
+    'warehouse_id'     => $warehouses['warehouses'][0]['id'] ?? null,
+    'destination'      => 'Av. Providencia 1234, Providencia',
+    'total_weight_kg'  => 1.5,
+    'shipping_classes' => ['fragil'],
 ]);
 
-// 3. Crear envío con documento fiscal multi-país obligatorio del destinatario
+// 3. Crear envío con documento obligatorio del destinatario según country_rules
 try {
     $order = $veez->createOrder([
         'warehouse_id'       => $warehouses['warehouses'][0]['id'] ?? null,
         'dropoff_address'    => 'Av. Providencia 1234, Providencia',
         'customer_name'      => 'Camila Soto',
         'customer_phone'     => '+56912345678',
-        'customer_tax_id'    => '12.345.678-5', // RUT/DNI/CUIT/RUC/RFC/CPF/NIT/EIN/NIF según país
+        'customer_tax_id'    => '12.345.678-5', // Validado dinámicamente según country_rules.personal/company
+        'payment_mode'       => 'wallet',
         'save_recipient'     => true,
         'total_pieces'       => 2,
         'idempotency_key'    => 'order-10045',
@@ -73,8 +75,9 @@ $veez->upsertRecipient([
     ],
 ]);
 
-// 5. Verificar webhook entrante
-$isValid = VeezClient::verifyWebhookBearer($_SERVER['HTTP_AUTHORIZATION'] ?? null, 'vz_sec_tu_api_secret');
+// 5. Verificar webhook entrante firmado con HMAC-SHA256 (X-Veez-Signature)
+$rawBody = file_get_contents('php://input') ?: '';
+$isValid = VeezClient::verifyWebhookHmac($rawBody, $_SERVER['HTTP_X_VEEZ_SIGNATURE'] ?? null, 'vz_sec_tu_api_secret');
 ```
 
 ## Pruebas
