@@ -23,13 +23,13 @@ use VeezDelivery\VeezClient;
 use VeezDelivery\VeezApiException;
 
 $veez = new VeezClient(
-    apiKey: 'vz_live_tu_api_key',
+    apiKey: 'vz_acc_tu_clave_global',
     baseUrl: 'https://api.veez.cl/api/v1',
     enableTelemetry: false,
     sentryDsn: null,
     siteUrl: 'https://mitienda.com',
     platform: 'api',
-    apiSecret: 'vz_sec_tu_api_secret',
+    apiSecret: 'vz_sec_live_tu_secret_conexion',
     isTestMode: false
 );
 
@@ -77,7 +77,7 @@ $veez->upsertRecipient([
 
 // 5. Verificar webhook entrante firmado con HMAC-SHA256 (X-Veez-Signature)
 $rawBody = file_get_contents('php://input') ?: '';
-$isValid = VeezClient::verifyWebhookHmac($rawBody, $_SERVER['HTTP_X_VEEZ_SIGNATURE'] ?? null, 'vz_sec_tu_api_secret');
+$isValid = VeezClient::verifyWebhookHmac($rawBody, $_SERVER['HTTP_X_VEEZ_SIGNATURE'] ?? null, 'vz_sec_live_tu_secret_conexion');
 ```
 
 ## Pruebas

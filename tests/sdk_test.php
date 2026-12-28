@@ -60,7 +60,15 @@ try {
 }
 assertTrue($threw, 'empty apiKey throws InvalidArgumentException');
 
-$client = new VeezClient('vz_test_123', 'https://api.veez.cl/api/v1', false, null, 'https://shop.example.com', 'api', 'vz_sec_123', true, '1.1.1');
+$threwMissingSecret = false;
+try {
+    new VeezClient('vz_acc_global_123');
+} catch (\InvalidArgumentException $e) {
+    $threwMissingSecret = true;
+}
+assertTrue($threwMissingSecret, 'global vz_acc_ apiKey without apiSecret throws InvalidArgumentException');
+
+$client = new VeezClient('vz_acc_global_123', 'https://api.veez.cl/api/v1', false, null, 'https://shop.example.com', 'api', 'vz_sec_test_123', true, '1.1.1');
 $expectedMethods = [
     'getShippingQuote', 'createOrder', 'getOrder', 'cancelOrder', 'deliverOrder', 'consolidateBatches',
     'getTrackingDetails', 'getMerchantProfile', 'listOrganizations', 'listWarehouses', 'listCarTypes',

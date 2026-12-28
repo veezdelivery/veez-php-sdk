@@ -39,6 +39,9 @@ class VeezClient {
         if (empty($apiKey)) {
             throw new \InvalidArgumentException('VeezClient: Se requiere apiKey para instanciar el SDK en PHP.');
         }
+        if (strpos($apiKey, 'vz_acc_') === 0 && empty($apiSecret)) {
+            throw new \InvalidArgumentException('VeezClient: Las claves globales vz_acc_... requieren apiSecret (vz_sec_live_... o vz_sec_test_...).');
+        }
         $this->apiKey = $apiKey;
         $this->baseUrl = rtrim($baseUrl, '/');
         $this->siteUrl = $siteUrl;
