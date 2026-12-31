@@ -24,7 +24,7 @@ use VeezDelivery\VeezApiException;
 
 $veez = new VeezClient(
     apiKey: 'vz_acc_tu_clave_global',
-    baseUrl: 'https://api.veez.cl/api/v1',
+    baseUrl: 'https://api.veezdelivery.com/api/v1',
     enableTelemetry: false,
     sentryDsn: null,
     siteUrl: 'https://mitienda.com',

@@ -27,7 +27,7 @@ class VeezClient {
 
     public function __construct(
         string $apiKey,
-        string $baseUrl = 'https://api.veez.cl/api/v1',
+        string $baseUrl = 'https://api.veezdelivery.com/api/v1',
         bool $enableTelemetry = false,
         ?string $sentryDsn = null,
         ?string $siteUrl = null,

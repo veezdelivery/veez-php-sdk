@@ -1,15 +1,15 @@
 {
   "name": "veezdelivery/veez-sdk",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "SDK oficial en PHP para la API REST v1.4 de VeezDelivery (multi-país, organizaciones, Mis destinatarios, cotización, envíos y rastreo)",
   "type": "library",
-  "homepage": "https://docs.veez.cl",
+  "homepage": "https://docs.veezdelivery.com",
   "license": "proprietary",
   "authors": [
     {
       "name": "VeezDelivery",
       "email": "soporte@veez.cl",
-      "homepage": "https://veez.cl"
+      "homepage": "https://veezdelivery.com"
     }
   ],
   "support": {
