@@ -80,6 +80,10 @@ $rawBody = file_get_contents('php://input') ?: '';
 $isValid = VeezClient::verifyWebhookHmac($rawBody, $_SERVER['HTTP_X_VEEZ_SIGNATURE'] ?? null, 'vz_sec_live_tu_secret_conexion');
 ```
 
+## Comenzar con Veez Delivery
+
+Crea tu cuenta en [app.veezdelivery.com](https://app.veezdelivery.com), genera una clave global (`vz_acc_...`) y un secret de pruebas (`vz_sec_test_...`) en **Integraciones** para cotizar y simular envíos sin cargos reales antes de activar producción (`vz_sec_live_...`).
+
 ## Pruebas
 
 ```bash
