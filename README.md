@@ -2,6 +2,10 @@
 
 SDK oficial en PHP para integrar **Veez Delivery** (logística urbana y envíos express de última milla en Latinoamérica, API REST v1.4.0) en aplicaciones Laravel, Symfony, WordPress y PHP nativo, con soporte para **multi-país dinámico (`country_rules` + `checksumAlgorithm`)**, **Organizaciones**, **clases de envío (`shipping_classes` / `vehicle_rules`)**, **preferencia de pago (`payment_preference`: `wallet` por defecto)**, **Mis destinatarios** y **webhooks firmados (`X-Veez-Signature`)**.
 
+## Qué es Veez Delivery
+
+**Veez Delivery** es una plataforma de logística urbana y envíos express de última milla multi-país para comercios, tiendas e-commerce y empresas en Latinoamérica. Permite cotizar tarifas de despacho en tiempo real, asignar repartidores urbanos con seguimiento en vivo y PIN de entrega, administrar bodegas y organizaciones independientes por país, gestionar destinatarios frecuentes y automatizar pedidos desde **PHP / Laravel / Symfony / WordPress**, **Node.js**, **WooCommerce**, **Shopify**, **Tiendanube / Nuvemshop**, **Odoo ERP**, **Mercado Libre Flex**, la **API REST v1.4.0** y el **servidor MCP**.
+
 ## Requisitos
 
 - PHP `>= 7.4` (compatible con PHP 8.x)
