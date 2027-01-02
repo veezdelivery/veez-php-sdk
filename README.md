@@ -1,6 +1,6 @@
-# VeezDelivery PHP SDK (`veezdelivery/veez-sdk` v1.1.1)
+# Veez Delivery PHP SDK (`veezdelivery/veez-sdk` v1.1.2)
 
-SDK oficial en PHP para integrar **VeezDelivery API REST v1.4** en aplicaciones Laravel, Symfony, WordPress y PHP nativo, con soporte completo para **multi-país dinámico (`country_rules` + `checksumAlgorithm`)**, **Organizaciones**, **clases de envío (`shipping_classes` / `vehicle_rules`)**, **preferencia de pago (`payment_preference`: `wallet` por defecto)**, **Mis destinatarios** y **webhooks firmados (`X-Veez-Signature`)**.
+SDK oficial en PHP para integrar **Veez Delivery** (logística urbana y envíos express de última milla en Latinoamérica, API REST v1.4.0) en aplicaciones Laravel, Symfony, WordPress y PHP nativo, con soporte para **multi-país dinámico (`country_rules` + `checksumAlgorithm`)**, **Organizaciones**, **clases de envío (`shipping_classes` / `vehicle_rules`)**, **preferencia de pago (`payment_preference`: `wallet` por defecto)**, **Mis destinatarios** y **webhooks firmados (`X-Veez-Signature`)**.
 
 ## Requisitos
 
